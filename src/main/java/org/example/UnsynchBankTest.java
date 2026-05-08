@@ -27,10 +27,12 @@ class Bank {
             accounts[i] = initialBalance;
         ntransacts = 0;
     }
-    public synchronized void transfer(int from, int to, int amount) {
-        accounts[from] -= amount;
-        accounts[to] += amount;
-        ntransacts++;
+    public void transfer(int from, int to, int amount) {
+        synchronized (this) {
+            accounts[from] -= amount;
+            accounts[to] += amount;
+            ntransacts++;
+        }
         if (ntransacts % NTEST == 0)
             test();
     }
