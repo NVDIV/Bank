@@ -1,5 +1,7 @@
 package org.example;
 
+import java.util.concurrent.locks.ReentrantLock;
+
 public class UnsynchBankTest {
     public static final int NACCOUNTS = 10;
     public static final int INITIAL_BALANCE = 10000;
@@ -20,6 +22,7 @@ class Bank {
     public static final int NTEST = 10000;
     private final int[] accounts;
     private long ntransacts = 0;
+    private final ReentrantLock lock = new ReentrantLock();
     public Bank(int n, int initialBalance){
         accounts = new int[n];
         int i;
@@ -28,10 +31,13 @@ class Bank {
         ntransacts = 0;
     }
     public void transfer(int from, int to, int amount) {
-        synchronized (this) {
+        lock.lock();
+        try {
             accounts[from] -= amount;
             accounts[to] += amount;
             ntransacts++;
+        } finally {
+            lock.unlock();
         }
         if (ntransacts % NTEST == 0)
             test();
