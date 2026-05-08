@@ -27,14 +27,12 @@ class Bank {
             accounts[i] = initialBalance;
         ntransacts = 0;
     }
-    public void transfer(int from, int to, int amount)
-            throws InterruptedException{
+    public synchronized void transfer(int from, int to, int amount) {
         accounts[from] -= amount;
         accounts[to] += amount;
         ntransacts++;
         if (ntransacts % NTEST == 0)
             test();
-
     }
     public void test(){
         int sum = 0;
